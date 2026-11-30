@@ -75,11 +75,11 @@ async function start(){
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const viaTunnel=location.hostname.endsWith('.lhr.life');
  const model=viaTunnel
-  ? 'https://raw.githubusercontent.com/zxtzxt30/dongnae-metaverse/ebb6dda6518592e48284ca56dd938f5faf8c9299/public/town.glb'
+  ? 'https://raw.githubusercontent.com/zxtzxt30/dongnae-metaverse/73bf872930cfc51f8adff912e500f86a6f500d3a/public/town.glb'
   : './town.glb';
  const gltf=await loader.loadAsync(model,event=>{
   if(ended)return;
-  const total=event.total||44394120;
+  const total=event.total||44388700;
   const percent=Math.min(100,Math.floor(100*event.loaded/total));
   status.textContent=percent<100?'동네 다운로드 중 · '+percent+'%':'다운로드 완료 · 3D 장면을 준비하는 중…';
  });

@@ -1,3 +1,4 @@
+import {createAvatarOcclusion} from './avatar-occlusion.mjs';
 import {participantSpawn} from './spawn.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -75,11 +76,11 @@ async function start(){
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const viaTunnel=location.hostname.endsWith('.lhr.life');
  const model=viaTunnel
-  ? 'https://raw.githubusercontent.com/zxtzxt30/dongnae-metaverse/73bf872930cfc51f8adff912e500f86a6f500d3a/public/town.glb'
+  ? 'https://raw.githubusercontent.com/zxtzxt30/dongnae-metaverse/206b30c71fef6e62b1cefbdfa1266a2d6252d1e6/public/town.glb'
   : './town.glb';
  const gltf=await loader.loadAsync(model,event=>{
   if(ended)return;
-  const total=event.total||44388700;
+  const total=event.total||45774072;
   const percent=Math.min(100,Math.floor(100*event.loaded/total));
   status.textContent=percent<100?'동네 다운로드 중 · '+percent+'%':'다운로드 완료 · 3D 장면을 준비하는 중…';
  });
@@ -91,6 +92,7 @@ async function start(){
   }
  });
  gltf.scene.position.y=1.56;scene.add(gltf.scene);
+ const updateOcclusion=createAvatarOcclusion(gltf.scene);
  const person=new T.Group();scene.add(person);
  let mascotPromise;
  function loadMascot(){
@@ -188,9 +190,10 @@ async function start(){
   const p=roster.get(id),alpha=1-Math.exp(-18*dt);
   avatar.position.x+=(p.x-avatar.position.x)*alpha;avatar.position.z+=(p.z-avatar.position.z)*alpha;avatar.rotation.y=p.a;
  }
- view();renderer.render(scene,camera);
+ view();updateOcclusion(now,camera,[person,...Array.from(peers.values(),peer=>peer.avatar)]);renderer.render(scene,camera);
  });
 }
+
 
 
 
